@@ -1,0 +1,13 @@
+/* Letras livres (SIL Open Font License), alojadas no site, só o alfabeto latino. O estudo de identidade usa a
+   Cartograph CF (mono) e a GZA (serifa), que são pagas: no site vão as livres mais parecidas.
+   A «Pódio»: Space Mono + Albert Sans · B «Cartão»: Petrona + DM Sans + DM Mono · C «Molde»: JetBrains Mono. */
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(space-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(space-mono-700.woff2) format('woff2'); }
+@font-face { font-family: 'Albert Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(albert-sans.woff2) format('woff2'); }
+@font-face { font-family: 'Petrona'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(petrona.woff2) format('woff2'); }
+@font-face { font-family: 'Petrona'; font-style: italic; font-weight: 400; font-display: swap; src: url(petrona-italico.woff2) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(dm-sans.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(dm-mono-400.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(dm-mono-500.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-style: italic; font-weight: 400; font-display: swap; src: url(dm-mono-400-italico.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(jetbrains-mono.woff2) format('woff2'); }

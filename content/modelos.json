@@ -1,0 +1,15 @@
+{
+  "_nota": "EXEMPLOS até chegarem as fotografias e os nomes dos modelos do João: cada um é um desenho de linhas (src/desenhos.mjs), não uma fotografia. Quando houver fotografias: «fotos»: [\"nome\", …] (media/ → scripts/imagens.py) e «exemplo»: false.",
+  "tipos": [
+    { "id": "medalhas", "nome": "Medalhas", "um": "Medalha" },
+    { "id": "trofeus", "nome": "Troféus", "um": "Troféu" }
+  ],
+  "modelos": [
+    { "id": "medalha-redonda", "tipo": "medalhas", "nome": "Medalha redonda", "desenho": "redonda", "exemplo": true, "fotos": [] },
+    { "id": "medalha-recortada", "tipo": "medalhas", "nome": "Medalha recortada", "desenho": "recortada", "exemplo": true, "fotos": [] },
+    { "id": "medalha-escudo", "tipo": "medalhas", "nome": "Medalha escudo", "desenho": "escudo", "exemplo": true, "fotos": [] },
+    { "id": "taca", "tipo": "trofeus", "nome": "Taça", "desenho": "taca", "exemplo": true, "fotos": [] },
+    { "id": "trofeu-de-pe", "tipo": "trofeus", "nome": "Troféu de pé", "desenho": "placa", "exemplo": true, "fotos": [] },
+    { "id": "trofeus-de-podio", "tipo": "trofeus", "nome": "Troféus de pódio", "desenho": "podio", "exemplo": true, "fotos": [] }
+  ]
+}
