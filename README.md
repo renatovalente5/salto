@@ -1,6 +1,6 @@
 # Salto — site
 
-Medalhas e troféus para provas. Pré-visualização: https://renatovalente5.github.io/salto/ (noindex).
+Medalhas e troféus para provas. Pré-visualização (noindex) num Worker da Cloudflare só de ficheiros (`salto-site`); o endereço está na variável `SITE_URL` do repositório.
 
 Três propostas de desenho, a partir do estudo de identidade da marca (yup visual studio, maio de 2024):
 
@@ -25,7 +25,7 @@ node scripts/testar.mjs        # confere ligações, partilhas, rodapé, textos 
 - Textos e contactos: `content/marca.json`, `content/modelos.json`, `src/conteudo.mjs`.
 - O que falta aparece «[por confirmar: …]» (amarelo); `FINAL=1 node scripts/testar.mjs` falha enquanto houver algum.
 - Textos legais: `legal-comum/` (versão em `.legal-comum.json`).
-- Cada envio para a `main` publica no GitHub Pages (`.github/workflows/publicar.yml`).
+- Cada envio para a `main` publica no Worker da Cloudflare `salto-site` (`.github/workflows/publicar.yml`; sem GitHub Pages desde 14 dez 2026).
 
 ## Por confirmar com a marca
 

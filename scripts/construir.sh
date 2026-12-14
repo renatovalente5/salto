@@ -2,7 +2,7 @@
 # Constrói as três propostas num só site: A na raiz, B e C em /propostas/b/ e /propostas/c/
 # (os ficheiros partilhados — letras, marca, CSS e JS — ficam só na A; a B e a C usam-nos de lá).
 #   sh scripts/construir.sh                                          pré-visualização local (http://127.0.0.1:8981)
-#   sh scripts/construir.sh /salto https://renatovalente5.github.io   o GitHub Pages
+#   sh scripts/construir.sh "" https://<endereço>                  o CI (o endereço vem da variável SITE_URL)
 set -e
 cd "$(dirname "$0")/.."
 B="${1:-}"
