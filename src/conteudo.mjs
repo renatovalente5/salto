@@ -114,7 +114,7 @@ ${identificacao()}
   <li><strong>Este site</strong> não usa cookies nem estatísticas. O pedido de orçamento não guarda nada: só escreve a mensagem e abre o WhatsApp, onde decide se a envia.</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'github-pages', whatsapp: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', whatsapp: true }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 <div class="direitos">
 <p>Pode exercer os seus direitos pelo <a href="${waUrl(WA_GERAL)}" ${FORA}>WhatsApp</a> ou por email (${MARCA.email ? `<a href="mailto:${esc(MARCA.email)}">${esc(MARCA.email)}</a>` : porConfirmar('email')}). Respondemos no prazo de um mês (RGPD, art. 12.º, n.º 3).</p>
