@@ -5,8 +5,10 @@
 # /propostas/b/ e /propostas/c/), sempre com noindex; o que a marca ainda não disse aparece «[por confirmar: …]».
 # Os ícones e as imagens de partilha já vão feitos no repositório (assets/marca/).
 #
-# DOIS JOBS: o «construir» (sem segredos: constrói, testa e embrulha a _site num artefacto) e o «publicar» (só ele
-# tem o token: sem checkout, confere o embrulho, escreve a configuração do wrangler aqui e publica).
+# DOIS JOBS: o «construir» (sem segredos: constrói, testa e embrulha a _site) e o «publicar» (só ele tem o token: sem
+# checkout, confere o embrulho, escreve a configuração do wrangler aqui e publica). O embrulho passa de um ao outro pela
+# cache, e não por um «artifact»: esses, nos repositórios privados, têm um limite pequeno, da conta toda, e quando enche
+# nada se publica.
 name: Pré-visualização
 
 on:
@@ -54,12 +56,10 @@ jobs:
       - name: Embrulhar o site
         run: tar -czf site.tgz -C _site .
       - name: Guardar o site construído
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
-          name: site
           path: site.tgz
-          if-no-files-found: error
-          retention-days: 7
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
 
   publicar:
     needs: construir
@@ -70,13 +70,16 @@ jobs:
         with:
           node-version: 22
       - name: Buscar o site construído
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
         with:
-          name: site
+          path: site.tgz
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site-${{ github.run_id }}-
+          fail-on-cache-miss: true
       - name: Preparar o site
         run: |
           set -euo pipefail
-          test "$(ls -A)" = "site.tgz" || { echo "o artefacto traz mais do que o site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
+          test "$(ls -A)" = "site.tgz" || { echo "há aqui mais do que o site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
           tar -tzf site.tgz > nomes.txt
           tar -tvzf site.tgz > tipos.txt
           if grep -Eq '(^/|(^|/)\.\.(/|$))' nomes.txt; then echo "caminhos proibidos no embrulho"; exit 1; fi
