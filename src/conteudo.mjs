@@ -109,7 +109,7 @@ export const PRIVACIDADE = {
 ${identificacao()}
 <h2>Que dados e para quê</h2>
 <ul>
-  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o número de telefone, os dados da prova e o que nos envia no WhatsApp, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens até 12 meses depois da última troca.</li>
+  <li><strong>Pedidos de orçamento e mensagens:</strong> o nome, o número de telefone, os dados da prova e o que nos envia no WhatsApp, para responder e fazer o orçamento (diligências pré-contratuais). Guardamos estas mensagens enquanto fizerem falta para isso.</li>
   <li><strong>Encomendas:</strong> o nome, o contacto, a morada de entrega e o NIF, para fazer e entregar a encomenda e passar a fatura (execução do contrato e obrigações fiscais). As faturas guardam-se 10 anos, como a lei fiscal obriga.</li>
   <li><strong>Este site</strong> não usa cookies nem estatísticas. O pedido de orçamento não guarda nada: só escreve a mensagem e abre o WhatsApp, onde decide se a envia.</li>
 </ul>
