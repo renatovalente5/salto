@@ -193,6 +193,7 @@ a.canal:hover { background: var(--cartao); }
 .rodape__legais { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; text-align: right; }
 .rodape__legais a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: none; }
 .rodape__legais a:hover { color: #fff; }
+.assinatura-rd { font: 400 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--suave); }
 @media (max-width: 799px) {
   .rodape__in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rodape__marca { grid-column: 1 / -1; }

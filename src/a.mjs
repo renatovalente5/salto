@@ -6,6 +6,7 @@ import { ANO, esc, url, icone, waUrl, WA_GERAL, waModelo, FORA, MODELOS, TIPOS, 
 import { INICIO, PAGINAS, MENU, avisoExemplos, avisoModelo, CANAIS, canalHtml, identificacaoLinha, formEncomenda, ERRO } from './conteudo.mjs';
 import { desenho, marcaSvg } from './desenhos.mjs';
 import { paginas } from './paginas.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 const atual = (pg, id) => (pg.id === id || (id === 'modelos' && pg.id === 'modelo') ? ' aria-current="page"' : '');
 
@@ -49,6 +50,7 @@ function rodape() {
     <span class="rodape__copy">© ${ANO} Salto</span>
     <span class="rodape__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livroReclamacoes()}</span>
   </div>
+  ${assinatura({ tom: 'preto' })}
 </footer>`;
 }
 

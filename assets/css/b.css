@@ -182,4 +182,5 @@ a.canal:hover { background: var(--etiqueta-2); }
 .rodape__legais { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 20px; text-align: right; }
 .rodape__legais a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: none; }
 .rodape__legais a:hover { color: #000; }
+.assinatura-rd { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--suave); }
 @media (max-width: 420px) { .rodape__legais { gap: 2px 14px; } }

@@ -8,6 +8,7 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
+import { conferirAssinatura } from '../src/assinatura-r-digital.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = join(raiz, process.argv[2] || '_site');
@@ -97,6 +98,7 @@ for (const f of paginas) {
   if (/NIF|Morada|por-confirmar/.test(rodape) || empresa.some((v) => rodape.includes(v))) falha(f, 'o rodapé leva os dados da empresa (vão nos Contactos, Termos e Privacidade)');
   if (!/Livro de Reclamações/.test(rodape)) falha(f, 'sem o Livro de Reclamações no rodapé');
   if (!/©\s*\d{4}\s*Salto/.test(rodape)) falha(f, 'sem «© ano Salto» no rodapé');
+  for (const e of conferirAssinatura(h)) falha(f, e);
   const depois = h.slice(h.indexOf('</footer>') + 9).replace(/<aside class="propostas"[\s\S]*?<\/aside>/, '').replace(/\s+/g, '');
   if (depois !== '</body></html>') falha(f, `há coisas depois do rodapé: ${depois.slice(0, 60)}`);
   const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];

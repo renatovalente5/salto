@@ -127,7 +127,7 @@
       var estilo = getComputedStyle(f), baixo = parseFloat(estilo.bottom) || 0;
       var topoDescanso = window.innerHeight - f.offsetHeight - baixo; // a posição de descanso, não a do deslize
       var fr = f.getBoundingClientRect();
-      var tapa = r.top < topoDescanso + f.offsetHeight && r.bottom > topoDescanso && r.left < fr.right && r.right > fr.left;
+      var tapa = r.top < topoDescanso + f.offsetHeight && r.left < fr.right && r.right > fr.left;
       f.classList.toggle('no-fim', tapa);
     });
   }
